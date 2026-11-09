@@ -8,9 +8,12 @@ on:
       arch:
         type: string
         default: "x64"
+      size:
+        type: string
+        default: "medium"
 jobs:
   test:
-    runs-on: [self-hosted, battlestation, "${{ inputs.os }}", "${{ inputs.arch }}"]
+    runs-on: [self-hosted, battlestation, "${{ inputs.os }}", "${{ inputs.arch }}", "${{ inputs.size }}"]
     steps:
       - name: Setup VS Code dark mode settings
         run: |
