@@ -8,8 +8,8 @@ jobs:
       - run: |
           echo 'set man-db/auto-update false' | sudo debconf-communicate >/dev/null
           sudo dpkg-reconfigure man-db
-      - uses: jlumbroso/free-disk-space@v1.3.1
-      - uses: bjia56/macppc-vm@main
+      - uses: jlumbroso/free-disk-space@54081f138730dfa15788a46383842cd2f914a1be
+      - uses: bjia56/macppc-vm@6001b0643a56ef85581eff057dae5b06e159e5a3
         with:
           vm_image: ${{ secrets.VM_IMAGE }}
           vm_image_sha256: ${{ secrets.VM_IMAGE_SHA256 }}
@@ -22,4 +22,4 @@ jobs:
         run: |
           mkdir -p ~/.vscode-server/data/Machine
           echo '{"workbench.colorTheme": "Default Dark Modern"}' > ~/.vscode-server/data/Machine/settings.json
-      - uses: fawazahmed0/action-debug-vscode@v3
+      - uses: fawazahmed0/action-debug-vscode@b86399d1033aab18cf8f962fc7f634f39c9945ec
